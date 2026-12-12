@@ -1,0 +1,2060 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Первый дом в Нижнем · Персональный показ бизнес-класса</title>
+  <meta name="description" content="ЖК «Первый дом в Нижнем» — видовые квартиры бизнес-класса в минуте от метро «Чкаловская». Персональный показ, выбор планировок и индивидуальные условия.">
+  <meta name="theme-color" content="#121110">
+  <link rel="icon" href="assets/img/logo-2.16744e60901d.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/Jost-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/Jost-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Jost";
+      src: url("assets/fonts/Jost-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("assets/fonts/Manrope-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("assets/fonts/Manrope-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("assets/fonts/Manrope-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("assets/fonts/Manrope-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #121110;
+      --ink-2: #57514C;
+      --ink-3: #8D857E;
+      --bg: #FFFFFF;
+      --bg-warm: #F5F2EC;
+      --bg-sand: #EAE4DA;
+      --bg-pill: #E8E3DB;
+      --accent: #9A4D32;
+      --accent-hover: #B25D3F;
+      --accent-dark: #7A3923;
+      --brass: #D7B482;
+      --line: rgba(18, 17, 16, 0.11);
+      --line-light: rgba(255, 255, 255, 0.18);
+      --r-btn: 10px;
+      --r-card: 20px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --wrap: min(1360px, 90vw);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 400 17px/1.52 "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    img, svg, video { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    .wrap { width: var(--wrap); margin-inline: auto; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+
+    /* Typography */
+    .h2 {
+      font-family: "Jost", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      line-height: 1.06;
+      font-size: clamp(28px, 3.5vw, 50px);
+      text-wrap: balance;
+    }
+    .lead {
+      font-size: clamp(16px, 1.3vw, 20px);
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      width: fit-content;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: none;
+    }
+    .tag--dark {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    .tag--dark::before { background: var(--brass); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 26px;
+      border: 0;
+      border-radius: var(--r-btn);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      transition: background-color 0.25s var(--ease), transform 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn--primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn--brass {
+      background: var(--brass);
+      color: var(--ink);
+    }
+    .btn--brass:hover { background: #E4C598; transform: translateY(-1px); }
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+    }
+    .btn--ghost:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn--outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(18, 17, 16, 0.24);
+    }
+    .btn--outline:hover { border-color: var(--ink); background: rgba(18, 17, 16, 0.04); }
+
+    /* Glass Pill */
+    .glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(18, 17, 16, 0.56);
+      backdrop-filter: blur(18px) saturate(1.3);
+      -webkit-backdrop-filter: blur(18px) saturate(1.3);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      height: 68px;
+      background: rgba(18, 17, 16, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      color: #fff;
+      transform: translateY(-110%);
+      transition: transform 0.4s var(--ease);
+    }
+    .topbar.is-visible { transform: translateY(0); }
+    .topbar__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+    .brand-lockup__svg { height: 34px; width: auto; }
+    .brand-lockup__sep {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .brand-lockup__sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.25;
+    }
+    .topbar__nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.80);
+    }
+    .topbar__nav a {
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .topbar__nav a:hover { color: #fff; }
+    .topbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .topbar__phone {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .topbar__cta {
+      min-height: 42px;
+      padding: 0 18px;
+      font-size: 14px;
+    }
+
+    /* 1. HERO — full-bleed winter courtyard, as in approved screen */
+    .hero {
+      position: relative;
+      min-height: min(860px, 100svh);
+      color: #fff;
+      background: #0E1420;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+    }
+    .hero__bg img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 40%;
+      transition: opacity 0.6s ease;
+    }
+    .hero__bg img.is-hidden { opacity: 0; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(10, 13, 19, 0.82) 0%, rgba(10, 13, 19, 0.62) 32%, rgba(10, 13, 19, 0.18) 58%, rgba(10, 13, 19, 0) 78%),
+        linear-gradient(180deg, rgba(10, 13, 19, 0.45) 0%, rgba(10, 13, 19, 0) 22%, rgba(10, 13, 19, 0) 62%, rgba(10, 13, 19, 0.55) 100%);
+      pointer-events: none;
+    }
+    .hero__snow {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero__inner {
+      position: relative;
+      min-height: inherit;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding-block: clamp(24px, 3vw, 40px) clamp(28px, 3.4vw, 48px);
+    }
+    .hero__logo {
+      display: inline-flex;
+      align-self: start;
+      width: fit-content;
+    }
+    .hero__logo img {
+      height: clamp(44px, 4.2vw, 60px);
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .hero__body {
+      align-self: end;
+      max-width: 620px;
+      padding-top: 48px;
+    }
+    .hero__title {
+      font-family: "Manrope", sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      font-size: clamp(36px, 4.2vw, 64px);
+      text-wrap: balance;
+    }
+    .hero__sub {
+      margin-top: 22px;
+      max-width: 540px;
+      font-size: clamp(16px, 1.25vw, 19px);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .hero__foot {
+      margin-top: clamp(28px, 3vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero__cta {
+      min-height: 56px;
+      padding: 0 30px;
+      font-size: 17px;
+    }
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #F4E9DA;
+      color: #463327;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+    }
+    .hero__status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3B9B59;
+      box-shadow: 0 0 0 3px rgba(59, 155, 89, 0.22);
+    }
+
+    /* Review-only switch between two sky variants */
+    .sky-switch {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(18, 17, 16, 0.86);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+      font-size: 13px;
+    }
+    .sky-switch span {
+      color: rgba(255, 255, 255, 0.6);
+      padding: 8px 10px 8px 12px;
+    }
+    .sky-switch button {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+    .sky-switch button[aria-pressed="true"] {
+      background: #F4E9DA;
+      color: #463327;
+    }
+
+    /* 3. SHOWCASE / PERSONAL SHOWING CARDS */
+    .showcase {
+      background: var(--bg);
+      padding-block: clamp(64px, 7.5vw, 112px);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .section-head--center {
+      align-items: center;
+      text-align: center;
+      max-width: 760px;
+      margin-inline: auto;
+    }
+    .cards {
+      list-style: none;
+      margin: clamp(36px, 4vw, 56px) 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: #1C1A18;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 1.2s var(--ease);
+    }
+    .card:hover img { transform: scale(1.08); }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 17, 16, 0.36) 0%, rgba(18, 17, 16, 0.10) 34%, rgba(18, 17, 16, 0.64) 60%, rgba(18, 17, 16, 0.93) 100%);
+      pointer-events: none;
+    }
+    .card__num {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      z-index: 2;
+      font-family: "Jost", sans-serif;
+      font-weight: 400;
+      font-size: 26px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .card__body {
+      position: relative;
+      z-index: 2;
+    }
+    .card__body h3 {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.18;
+      margin-bottom: 8px;
+      min-height: 2.36em;
+      display: flex;
+      align-items: flex-end;
+    }
+    .card__body p {
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.84);
+      min-height: 4.35em;
+    }
+
+    /* 3-pillar showing strip */
+    .pillars {
+      margin-top: clamp(40px, 4.5vw, 60px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .pillar {
+      border-top: 2px solid var(--accent);
+      padding-top: 20px;
+    }
+    .pillar__eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .pillar h3 {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .pillar p {
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* 4. FLOORPLAN PICKER */
+    .plans {
+      background: var(--bg-warm);
+      padding-block: clamp(64px, 7.5vw, 112px);
+    }
+    .plans__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+    .plans__info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 17, 16, 0.16);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s var(--ease);
+    }
+    .cat-btn:hover { border-color: var(--ink); }
+    .cat-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .cat-btn__count {
+      font-size: 12px;
+      opacity: 0.65;
+    }
+
+    .lot-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lot-card__kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .lot-card__title {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: clamp(24px, 2.2vw, 32px);
+      line-height: 1.12;
+    }
+    .lot-card__specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .spec-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-warm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .lot-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .viewer {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      padding: clamp(18px, 2.5vw, 30px);
+      box-shadow: 0 28px 60px -42px rgba(18, 17, 16, 0.30);
+    }
+    .viewer__stage {
+      position: relative;
+      background: #FAF8F5;
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      min-height: clamp(280px, 42vh, 460px);
+      touch-action: pan-y;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .viewer__stage img {
+      max-height: clamp(250px, 38vh, 420px);
+      width: auto;
+      object-fit: contain;
+      transition: opacity 0.25s ease, transform 0.35s var(--ease);
+    }
+    .viewer__stage:hover img { transform: scale(1.02); }
+    .viewer__zoom-hint {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(18, 17, 16, 0.74);
+      color: #fff;
+      font-size: 16px;
+      pointer-events: none;
+    }
+    .viewer__bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .viewer__dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .viewer__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(18, 17, 16, 0.18);
+      transition: width 0.25s var(--ease), background-color 0.25s;
+    }
+    .viewer__dot[aria-current="true"] {
+      width: 24px;
+      background: var(--accent);
+    }
+    .viewer__controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(18, 17, 16, 0.18);
+      background: #fff;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .icon-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .viewer__counter {
+      min-width: 52px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .viewer__note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    /* 5. ARCHITECTURAL ATMOSPHERE STATEMENT (like Balance Towers .film) */
+    .statement {
+      position: relative;
+      background: #121110;
+      color: #fff;
+      overflow: hidden;
+    }
+    .statement__media {
+      position: relative;
+      min-height: clamp(380px, 52vw, 580px);
+      display: flex;
+      align-items: flex-end;
+    }
+    .statement__media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      transform: scale(1.04);
+    }
+    .statement__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 17, 16, 0.15) 0%, rgba(18, 17, 16, 0.45) 60%, rgba(18, 17, 16, 0.88) 100%);
+    }
+    .statement__wrap {
+      position: relative;
+      z-index: 2;
+      padding-block: 42px;
+    }
+    .statement__plate {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      max-width: 560px;
+      background: rgba(18, 17, 16, 0.90);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: clamp(24px, 3vw, 38px);
+    }
+    .statement__title {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: clamp(24px, 2.7vw, 38px);
+      line-height: 1.08;
+    }
+    .statement__text {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.5;
+    }
+
+    /* 6. LOCATION */
+    .location {
+      background: var(--bg);
+      padding-block: clamp(64px, 7.5vw, 112px);
+    }
+    .location__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+    .location__info {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .loc-metrics {
+      margin-top: 8px;
+      list-style: none;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .loc-metrics li {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .loc-metrics b {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--accent);
+    }
+    .loc-metrics span {
+      font-size: 15px;
+      color: var(--ink-2);
+    }
+
+    .district-card {
+      position: relative;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: #EBE5DC;
+      border: 1px solid var(--line);
+    }
+    .district-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .route-flow {
+      stroke-dasharray: 8 8;
+      animation: walk 1.6s linear infinite;
+    }
+    @keyframes walk {
+      to { stroke-dashoffset: -32; }
+    }
+    .district-card__bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .district-card__legend {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px -10px rgba(18, 17, 16, 0.2);
+    }
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-dot i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .map-toggle {
+      pointer-events: auto;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 17, 16, 0.16);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px -10px rgba(18, 17, 16, 0.25);
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .map-toggle:hover { background: var(--ink); color: #fff; }
+
+    /* 7. BOOKING FORM (like Balance Towers .quiz) */
+    .booking {
+      background: var(--bg-sand);
+      padding-block: clamp(64px, 7.5vw, 112px);
+    }
+    .booking__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .booking__text {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .steps {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .steps li {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .steps b {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      flex: none;
+    }
+
+    .booking__card {
+      background: #fff;
+      border-radius: var(--r-card);
+      padding: clamp(24px, 3.4vw, 42px);
+      box-shadow: 0 30px 70px -40px rgba(18, 17, 16, 0.30);
+    }
+    .booking__form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .field {
+      display: grid;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field--wide { grid-column: 1 / -1; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 15px;
+      border: 1px solid rgba(18, 17, 16, 0.20);
+      border-radius: 10px;
+      background: #FAF9F7;
+      color: var(--ink);
+      font-weight: 400;
+      font-size: 16px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .selected-lot-banner {
+      grid-column: 1 / -1;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(154, 77, 50, 0.08);
+      border: 1px solid rgba(154, 77, 50, 0.25);
+      font-size: 14px;
+    }
+    .selected-lot-banner.is-active { display: flex; }
+    .selected-lot-banner button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 2px 6px;
+    }
+
+    .visit-times {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .time-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(18, 17, 16, 0.16);
+      background: #FAF9F7;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .time-pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .consents {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .consent-check input {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex: none;
+    }
+    .consent-check a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .booking__submit {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+    }
+    .booking__submit .btn { width: 100%; }
+    .booking__status {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      color: var(--ink-2);
+      min-height: 20px;
+    }
+    .booking__status.is-success {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #EEF6F0;
+      border: 1px solid #BBDAC4;
+      color: #1C4A2A;
+    }
+
+    /* 8. FOOTER */
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding-block: clamp(44px, 5vw, 68px) 36px;
+    }
+    .foot__grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+      gap: 28px 32px;
+      align-items: start;
+    }
+    .foot__logo { max-width: 184px; height: auto; }
+    .foot__label {
+      font-size: 13px;
+      color: var(--ink-3);
+      margin-bottom: 6px;
+    }
+    .foot__val {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .foot__phone {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: clamp(20px, 2vw, 26px);
+      text-decoration: none;
+    }
+    .foot__links {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .foot__links a {
+      font-size: 14px;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(18, 17, 16, 0.25);
+    }
+    .foot__links a:hover { color: var(--ink); }
+    .foot__legal {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(18, 17, 16, 0.88);
+      backdrop-filter: blur(10px);
+    }
+    .lightbox.is-open { display: grid; }
+    .lightbox__box {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .lightbox__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .lightbox__title {
+      font-family: "Jost", sans-serif;
+      font-weight: 600;
+      font-size: 24px;
+    }
+    .lightbox__img {
+      max-height: 72vh;
+      width: 100%;
+      object-fit: contain;
+      background: #FAF8F5;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    /* Mobile Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(18, 17, 16, 0.92);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .mobile-dock .btn { width: 100%; min-height: 48px; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .card { aspect-ratio: 4 / 3; }
+      .topbar__nav { display: none; }
+    }
+    @media (max-width: 920px) {
+      .hero { min-height: 640px; }
+      .hero__bg img { object-position: 64% 40%; }
+      .hero::before { background: linear-gradient(180deg, rgba(10,13,19,0.55) 0%, rgba(10,13,19,0.25) 35%, rgba(10,13,19,0.80) 100%); }
+      .plans__grid, .location__grid, .booking__grid { grid-template-columns: 1fr; }
+      .pillars { grid-template-columns: 1fr; gap: 22px; }
+      .foot__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      body { padding-bottom: 70px; }
+      .topbar { display: none; }
+      .mobile-dock { display: block; }
+      .brand-lockup__sep, .brand-lockup__sub { display: none; }
+      .hero__badge { font-size: 13px; padding: 9px 14px; }
+      .hero__foot { flex-direction: column; align-items: flex-start; }
+      .sky-switch { bottom: 84px; right: 12px; }
+      .cards {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        padding-bottom: 6px;
+      }
+      .card {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+        aspect-ratio: 3 / 4;
+      }
+      .booking__form, .foot__grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Sticky frosted header (appears on scroll) -->
+  <header class="topbar" id="topbar" aria-label="Навигация">
+    <div class="wrap topbar__inner">
+      <a class="brand-lockup" href="#top">
+        <img class="brand-lockup__svg" src="assets/img/logo-1.8896bc42a7f0.svg" alt="Первый дом в Нижнем" style="filter: brightness(0) invert(1);">
+        <span class="brand-lockup__sep" aria-hidden="true"></span>
+        <span class="brand-lockup__sub">Квартиры бизнес-класса<br>Нижний Новгород</span>
+      </a>
+      <nav class="topbar__nav">
+        <a href="#showing">О показе</a>
+        <a href="#plans">Планировки</a>
+        <a href="#location">Локация</a>
+        <a href="#footer">Контакты</a>
+      </nav>
+      <div class="topbar__actions">
+        <a class="topbar__phone" href="tel:+78312343950">8 (831) 234-39-50</a>
+        <a class="btn btn--primary topbar__cta" href="#booking">Записаться ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__bg">
+        <img id="heroNight" src="assets/img/winter/hero_night.jpg" alt="Двор ЖК «Первый дом в Нижнем» зимним вечером">
+      </div>
+      <canvas class="hero__snow" id="heroSnow" aria-hidden="true"></canvas>
+
+      <div class="wrap hero__inner">
+        <a class="hero__logo" href="#top" aria-label="Первый дом в Нижнем">
+          <img src="assets/img/logo-1.8896bc42a7f0.svg" alt="Первый дом в Нижнем">
+        </a>
+
+        <div class="hero__body">
+          <h1 class="hero__title">Выберите квартиру на&nbsp;индивидуальном показе</h1>
+          <p class="hero__sub">В ЖК «Первый дом в Нижнем» менеджер заранее подберёт варианты под ваши пожелания. На встрече вы сравните планировки, свет и виды из окон и обсудите условия покупки.</p>
+        </div>
+
+        <div class="hero__foot">
+          <a class="btn btn--primary hero__cta" href="#booking">Записаться на показ</a>
+          <div class="hero__badge">
+            <span class="hero__status-dot" aria-hidden="true"></span>
+            <span>Скоро сдача · Готовность дома 97%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PERSONAL SHOWING + PHOTO CARDS -->
+    <section class="showcase" id="showing">
+      <div class="wrap">
+        <header class="section-head section-head--center">
+          <span class="tag">Персональный показ квартир</span>
+          <h2 class="h2">Оцените качество жизни вживую</h2>
+          <p class="lead">Персональный показ — возможность не просто посмотреть жилой комплекс, а пройти по готовым пространствам и оценить детали, из которых складывается комфорт бизнес-класса.</p>
+        </header>
+
+        <ul class="cards" aria-label="Что вы увидите на показе">
+          <li class="card">
+            <img src="assets/img/winter/hero_towers_winter.jpg" alt="Архитектура фасадов Первого дома в Нижнем зимой" loading="lazy" style="object-position: 86% 40%;">
+            <span class="card__num" aria-hidden="true">01</span>
+            <div class="card__body">
+              <h3>Архитектура и фасад</h3>
+              <p>Клинкерный кирпич, панорамное остекление и готовый облик дома — не на визуализации, а в реальности.</p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="assets/img/1.bf374f76de3d.webp" alt="Интерьер и варианты отделки квартир" loading="lazy">
+            <span class="card__num" aria-hidden="true">02</span>
+            <div class="card__body">
+              <h3>Отделка и свет</h3>
+              <p>Предчистовая и чистовая отделка, кухни-гостиные, мастер-спальни, ниши под хранение и два санузла.</p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="assets/img/winter/courtyard_winter.jpg" alt="Закрытый двор без машин зимой" loading="lazy">
+            <span class="card__num" aria-hidden="true">03</span>
+            <div class="card__body">
+              <h3>Приватный двор</h3>
+              <p>Закрытая территория без машин, видеонаблюдение, ландшафтное озеленение и тихие зоны отдыха.</p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="assets/img/2.238527734d0f.webp" alt="Подземный паркинг бизнес-класса" loading="lazy">
+            <span class="card__num" aria-hidden="true">04</span>
+            <div class="card__body">
+              <h3>Подземный паркинг</h3>
+              <p>Прямой спуск на лифте с жилых этажей, индивидуальные кладовые и места для колясок и велосипедов.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar__eyebrow">01 · До визита</div>
+            <h3>Подборка под ваш запрос</h3>
+            <p>Заранее подберём квартиры с учётом ваших пожеланий. На месте вы пройдёте по выбранным лотам и оцените геометрию пространства.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar__eyebrow">02 · На объекте</div>
+            <h3>Архитектура и детали</h3>
+            <p>Познакомим с материалами фасада, входными группами, инженерными решениями и видами из окон именно тех этажей, которые вам интересны.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar__eyebrow">03 · После осмотра</div>
+            <h3>Индивидуальные условия</h3>
+            <p>Обсудим стоимость понравившихся лотов, семейную ипотеку от 6%, рассрочку и выгоду при покупке квартиры с паркингом.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FLOORPLANS -->
+    <section class="plans" id="plans">
+      <div class="wrap plans__grid">
+        <div class="plans__info">
+          <span class="tag">Коллекция лотов</span>
+          <h2 class="h2">Какую квартиру вы хотели бы посмотреть?</h2>
+          <p class="lead">Сравните планировки и отметьте те, которые хотите подробнее обсудить на показе. Менеджер также подготовит закрытую подборку дополнительных лотов под ваш запрос.</p>
+
+          <nav class="cats" aria-label="Категории планировок" id="catNav"></nav>
+
+          <div class="lot-card">
+            <span class="lot-card__kicker" id="lotCatLabel">Семейные</span>
+            <h3 class="lot-card__title" id="lotTitle">3,5-комнатная · 80,5 м²</h3>
+            <div class="lot-card__specs" id="lotSpecs"></div>
+            <div class="lot-card__actions">
+              <button type="button" class="btn btn--primary" id="pickLotBtn">Обсудить этот лот на показе ↗</button>
+              <button type="button" class="btn btn--outline" id="zoomLotBtn">Увеличить схему</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewer">
+          <div class="viewer__stage" id="viewerStage" role="button" tabindex="0" aria-label="Открыть планировку в крупном размере">
+            <img id="viewerImg" src="assets/img/4.3f8ced0f7946.webp" alt="Планировка">
+            <span class="viewer__zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div class="viewer__bar">
+            <div class="viewer__dots" id="viewerDots"></div>
+            <div class="viewer__controls">
+              <button type="button" class="icon-btn" id="prevPlan" aria-label="Предыдущая планировка">←</button>
+              <span class="viewer__counter" id="viewerCounter">1 / 2</span>
+              <button type="button" class="icon-btn" id="nextPlan" aria-label="Следующая планировка">→</button>
+            </div>
+          </div>
+          <p class="viewer__note">* Превью: в качестве иллюстраций показаны базовые схемы из архива; при сборке подключаются все 13 оригинальных чертежей.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ATMOSPHERIC STATEMENT -->
+    <section class="statement" aria-label="Среда и инфраструктура комплекса">
+      <div class="statement__media">
+        <img src="assets/img/winter/street_cafe_winter.jpg" alt="Коммерческая галерея на первом этаже и фасад ЖК Первый дом в Нижнем зимой" loading="lazy">
+        <div class="wrap statement__wrap">
+          <div class="statement__plate">
+            <span class="tag tag--dark">Продуманная среда</span>
+            <p class="statement__title">Всё для спокойной городской жизни на первом этаже</p>
+            <p class="statement__text">Кафе, пекарни, сервисы, аптеки и цветочные галереи на стилобате дома, школы и парки в шаговой доступности.</p>
+            <a class="btn btn--brass" href="#booking">Забронировать личный визит ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LOCATION -->
+    <section class="location" id="location">
+      <div class="wrap location__grid">
+        <div class="location__info">
+          <span class="tag">Расположение</span>
+          <h2 class="h2">В минуте пешком от метро «Чкаловская»</h2>
+          <p class="lead">Нижний Новгород, Канавинский район, улица Октябрьской Революции — сложившаяся деловая и транспортная точка города.</p>
+          <ul class="loc-metrics">
+            <li><b>1 мин</b><span>до входа на станцию метро «Чкаловская»</span></li>
+            <li><b>5 мин</b><span>до парка им. 1 Мая, школ, детских садов и магазинов</span></li>
+            <li><b>10 мин</b><span>на автомобиле до исторического центра и набережной</span></li>
+          </ul>
+        </div>
+
+        <div class="district-card">
+          <svg id="districtmap" viewBox="160 180 760 520" role="img" aria-label="Схема расположения ЖК Первый дом в Нижнем у метро Чкаловская">
+            <rect width="1100" height="860" fill="#EAE3D7"/>
+            <!-- District blocks -->
+            <rect x="60" y="70" width="260" height="190" rx="14" fill="#DFD7CA"/>
+            <rect x="370" y="70" width="310" height="190" rx="14" fill="#DFD7CA"/>
+            <rect x="730" y="70" width="300" height="220" rx="14" fill="#D4DEC9"/>
+            <rect x="60" y="310" width="260" height="240" rx="14" fill="#DFD7CA"/>
+            <rect x="370" y="310" width="310" height="240" rx="14" fill="#E3DDD2"/>
+            <rect x="730" y="330" width="300" height="220" rx="14" fill="#DFD7CA"/>
+            <rect x="60" y="600" width="380" height="190" rx="14" fill="#DFD7CA"/>
+            <rect x="490" y="600" width="540" height="190" rx="14" fill="#DFD7CA"/>
+
+            <!-- Roads -->
+            <path d="M0 285 H1100" stroke="#F8F5F0" stroke-width="26"/>
+            <path d="M0 575 H1100" stroke="#F8F5F0" stroke-width="22"/>
+            <path d="M345 0 V860" stroke="#F8F5F0" stroke-width="24"/>
+            <path d="M705 0 V860" stroke="#F8F5F0" stroke-width="20"/>
+
+            <!-- Street labels -->
+            <text x="410" y="290" fill="#7D756D" font-family="Manrope, sans-serif" font-size="13" font-weight="600">ул. Октябрьской Революции</text>
+            <text x="752" y="232" fill="#5D6B53" font-family="Manrope, sans-serif" font-size="14" font-weight="600">Парк им. 1 Мая</text>
+            <text x="530" y="580" fill="#7D756D" font-family="Manrope, sans-serif" font-size="13" font-weight="600">ул. Чкалова</text>
+
+            <!-- Walking route -->
+            <path d="M485 415 L485 505 L595 505" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="route-flow" d="M485 415 L485 505 L595 505" fill="none" stroke="#9A4D32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Residence pin -->
+            <g transform="translate(485, 415)">
+              <circle r="30" fill="rgba(154,77,50,0.16)"/>
+              <rect x="-18" y="-18" width="36" height="36" rx="10" fill="#121110"/>
+              <path d="M-7 8 V-2 L-1 8 H5 V-8 L-1 -4 V2 L-7 -5 Z" fill="#FFFFFF"/>
+              <rect x="26" y="-16" width="176" height="34" rx="8" fill="#121110"/>
+              <text x="38" y="6" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="13" font-weight="600">Первый дом в Нижнем</text>
+            </g>
+
+            <!-- Metro pin -->
+            <g transform="translate(595, 505)">
+              <circle r="18" fill="#9A4D32" stroke="#FFFFFF" stroke-width="3"/>
+              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-family="Jost, sans-serif" font-size="15" font-weight="700">М</text>
+              <rect x="26" y="-15" width="136" height="30" rx="8" fill="#FFFFFF"/>
+              <text x="38" y="4" fill="#121110" font-family="Manrope, sans-serif" font-size="13" font-weight="600">м. Чкаловская</text>
+            </g>
+          </svg>
+
+          <div class="district-card__bar">
+            <div class="district-card__legend">
+              <span class="legend-dot"><i style="background:#121110"></i>ЖК</span>
+              <span class="legend-dot"><i style="background:#9A4D32"></i>1 мин до метро</span>
+            </div>
+            <button type="button" class="map-toggle" id="mapToggle" aria-pressed="false">Показать район</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BOOKING FORM -->
+    <section class="booking" id="booking">
+      <div class="wrap booking__grid">
+        <div class="booking__text">
+          <span class="tag">Запись на визит</span>
+          <h2 class="h2">Запланируйте персональный показ</h2>
+          <p class="lead">Оставьте контакты — персональный менеджер согласует удобное время и подготовит подборку квартир и условий покупки под ваши задачи.</p>
+          <ol class="steps">
+            <li><b>1</b><span>Выберите категорию квартиры или конкретный лот из каталога выше</span></li>
+            <li><b>2</b><span>Оставьте телефон и удобное время для звонка</span></li>
+            <li><b>3</b><span>Проведите персональный осмотр объекта и офиса на Белинского, 66</span></li>
+          </ol>
+        </div>
+
+        <div class="booking__card">
+          <form class="booking__form" id="bookingForm" novalidate>
+            <div class="selected-lot-banner" id="selectedLotBanner">
+              <span>Выбранный лот: <strong id="selectedLotText"></strong></span>
+              <button type="button" id="clearSelectedLot">Сбросить</button>
+            </div>
+
+            <label class="field">
+              <span>Ваше имя</span>
+              <input type="text" name="name" id="inputName" autocomplete="given-name" placeholder="Например, Александр" required>
+            </label>
+
+            <label class="field">
+              <span>Номер телефона</span>
+              <input type="tel" name="phone" id="inputPhone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+            </label>
+
+            <label class="field field--wide">
+              <span>Какую квартиру вы рассматриваете?</span>
+              <select name="category" id="inputCategory">
+                <option value="Пока выбираю">Пока выбираю</option>
+                <option value="Семейные">Семейную (3,5-комнатную)</option>
+                <option value="С террасами">С террасой</option>
+                <option value="Со вторым светом">Со вторым светом</option>
+                <option value="Компактные лоты">Компактный лот (студию)</option>
+                <option value="Квартиры с 1 и 2 спальнями">Квартиру с 1 или 2 спальнями</option>
+              </select>
+            </label>
+
+            <div class="field field--wide">
+              <span>Когда удобно провести показ?</span>
+              <div class="visit-times" role="group" aria-label="Удобный день показа">
+                <button type="button" class="time-pill" aria-pressed="true" data-time="В ближайшие дни">В ближайшие дни</button>
+                <button type="button" class="time-pill" aria-pressed="false" data-time="В будни днём">В будни днём</button>
+                <button type="button" class="time-pill" aria-pressed="false" data-time="В субботу">В субботу</button>
+                <button type="button" class="time-pill" aria-pressed="false" data-time="Онлайн-встреча">Онлайн-встреча</button>
+              </div>
+            </div>
+
+            <div class="consents">
+              <label class="consent-check">
+                <input type="checkbox" id="consentPd" checked required>
+                <span>Я соглашаюсь на <a href="agreement.html" target="_blank">обработку персональных данных</a> и принимаю <a href="policy.html" target="_blank">политику конфиденциальности</a></span>
+              </label>
+              <label class="consent-check">
+                <input type="checkbox" id="consentAds">
+                <span>Согласие на получение <a href="ads.html" target="_blank">информационных материалов</a></span>
+              </label>
+            </div>
+
+            <div class="booking__submit">
+              <button type="submit" class="btn btn--primary">Записаться на показ ↗</button>
+            </div>
+            <output class="booking__status" id="bookingStatus" aria-live="polite"></output>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="wrap">
+      <div class="foot__grid">
+        <img class="foot__logo" src="assets/img/logo-1.8896bc42a7f0.svg" alt="Первый дом в Нижнем">
+        <div>
+          <p class="foot__label">Офис продаж</p>
+          <p class="foot__val">г.&nbsp;Нижний&nbsp;Новгород, ул.&nbsp;Белинского,&nbsp;66</p>
+          <a class="foot__phone" href="tel:+78312343950">8 (831) 234-39-50</a>
+        </div>
+        <div>
+          <p class="foot__label">График работы</p>
+          <p class="foot__val">Пн–Пт: 9:00–19:00<br>Сб: 10:00–14:00<br>Вс: выходной</p>
+        </div>
+        <div class="foot__links">
+          <a href="policy.html" target="_blank">Политика конфиденциальности</a>
+          <a href="agreement.html" target="_blank">Согласие на обработку персональных данных</a>
+          <a href="ads.html" target="_blank">Информационные материалы</a>
+        </div>
+      </div>
+
+      <div class="foot__legal">
+        <p>ЖК «Первый дом в Нижнем». Застройщик ООО СЗ «УДС-Девелопмент», ИНН 1841036511. Проектная декларация на сайте наш.дом.рф. Агент по продажам ООО «УДС-Проект». Первый объект, строящийся группой компаний УДС в г. Нижний Новгород.</p>
+        <p>Полная стоимость кредита (займа): 17,823% — 18,613%. Кредит предоставляет ПАО «Сбербанк» по программе «Семейная ипотека», ставка от 6% (лицензия Банка России № 1481). Изображения и планировки представлены для наглядного знакомства с проектом и не являются публичной офертой.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky CTA -->
+  <div class="mobile-dock">
+    <a class="btn btn--primary" href="#booking">Записаться на показ ↗</a>
+  </div>
+
+  <!-- Floorplan Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox__box">
+      <div class="lightbox__head">
+        <h3 class="lightbox__title" id="lightboxTitle">Планировка</h3>
+        <button type="button" class="icon-btn" id="closeLightbox" aria-label="Закрыть окно">✕</button>
+      </div>
+      <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    // ===== Interactive snow (canvas) =====
+    (function () {
+      const canvas = document.getElementById('heroSnow');
+      const heroEl = document.getElementById('hero');
+      if (!canvas || !heroEl) return;
+      const ctx = canvas.getContext('2d');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, dpr = 1, flakes = [], running = true, raf = null;
+      const mouse = { x: -9999, y: -9999, vx: 0, active: false };
+      let wind = 0, targetWind = 0;
+
+      // ---- Stars: drawn only inside the sky area of the night render ----
+      const IMG_W = 1344, IMG_H = 756;
+      // Sky polygon in source-image pixels (between the two rooflines)
+      const SKY = [[150, 0], [526, 226], [534, 216], [550, 214], [700, 296], [1052, 0]];
+      const bgImg = document.getElementById('heroNight');
+      let stars = [], shooting = null, nextShoot = 0, cover = { s: 1, dx: 0, dy: 0 };
+
+      function inPoly(x, y, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const [xi, yi] = poly[i], [xj, yj] = poly[j];
+          if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+      }
+      function computeCover() {
+        const pos = bgImg ? getComputedStyle(bgImg).objectPosition.split(' ') : ['50%', '50%'];
+        const px = parseFloat(pos[0]) / 100 || 0.5, py = parseFloat(pos[1]) / 100 || 0.5;
+        const s = Math.max(w / IMG_W, h / IMG_H);
+        cover = { s, dx: (w - IMG_W * s) * px, dy: (h - IMG_H * s) * py };
+      }
+      function makeStars() {
+        stars = [];
+        let tries = 0;
+        while (stars.length < 90 && tries < 4000) {
+          tries++;
+          const ix = 150 + Math.random() * 900, iy = Math.random() * 300;
+          if (!inPoly(ix, iy, SKY)) continue;
+          const bright = Math.random() < 0.16;
+          stars.push({
+            ix, iy,
+            r: bright ? 1.4 + Math.random() * 1.1 : 0.5 + Math.random() * 0.9,
+            base: bright ? 0.85 : 0.45 + Math.random() * 0.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.012 + Math.random() * 0.03,
+            bright,
+            tint: Math.random() < 0.25 ? '255,236,200' : (Math.random() < 0.3 ? '210,226,255' : '255,255,255')
+          });
+        }
+      }
+      function skyClip() {
+        ctx.beginPath();
+        SKY.forEach(([x, y], i) => {
+          const X = cover.dx + x * cover.s, Y = cover.dy + y * cover.s;
+          i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+        });
+        ctx.closePath();
+        ctx.clip();
+      }
+      function drawStars(t) {
+        ctx.save();
+        skyClip();
+        const parX = mouse.active ? (mouse.x / w - 0.5) * -6 : 0;
+        const parY = mouse.active ? (mouse.y / h - 0.5) * -4 : 0;
+        for (const st of stars) {
+          st.phase += st.speed;
+          const tw = 0.55 + 0.45 * Math.sin(st.phase);
+          const a = Math.min(1, st.base * (0.6 + 0.4 * tw));
+          const x = cover.dx + st.ix * cover.s + parX, y = cover.dy + st.iy * cover.s + parY;
+          const r = st.r * Math.max(0.8, Math.min(1.4, cover.s));
+          if (st.bright) {
+            const g = ctx.createRadialGradient(x, y, 0, x, y, r * 6);
+            g.addColorStop(0, `rgba(${st.tint},${0.55 * a})`);
+            g.addColorStop(1, `rgba(${st.tint},0)`);
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(x, y, r * 6, 0, Math.PI * 2); ctx.fill();
+            // soft cross sparkle
+            ctx.strokeStyle = `rgba(${st.tint},${0.45 * a * tw})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(x - r * 5 * tw, y); ctx.lineTo(x + r * 5 * tw, y);
+            ctx.moveTo(x, y - r * 5 * tw); ctx.lineTo(x, y + r * 5 * tw);
+            ctx.stroke();
+          }
+          ctx.fillStyle = `rgba(${st.tint},${a})`;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        }
+        // occasional shooting star
+        if (!shooting && t > nextShoot) {
+          const sx = 260 + Math.random() * 600, sy = 10 + Math.random() * 90;
+          shooting = { ix: sx, iy: sy, life: 0 };
+          nextShoot = t + 7000 + Math.random() * 7000;
+        }
+        if (shooting) {
+          shooting.life += 1;
+          const p = shooting.life / 55;
+          const x = cover.dx + (shooting.ix + p * 220) * cover.s;
+          const y = cover.dy + (shooting.iy + p * 90) * cover.s;
+          const len = 70 * cover.s;
+          const fade = Math.sin(Math.PI * Math.min(1, p));
+          const g = ctx.createLinearGradient(x, y, x - len, y - len * 0.41);
+          g.addColorStop(0, `rgba(255,255,255,${0.9 * fade})`);
+          g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.strokeStyle = g; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - len, y - len * 0.41); ctx.stroke();
+          if (p >= 1) shooting = null;
+        }
+        ctx.restore();
+      }
+
+      function makeFlake(randomY) {
+        const depth = Math.random();            // 0 = far, 1 = near
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : -10,
+          r: 0.6 + depth * 2.6,
+          vy: 0.25 + depth * 1.1,
+          vx: 0,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.004 + Math.random() * 0.012,
+          alpha: 0.35 + depth * 0.6,
+          depth
+        };
+      }
+
+      function resize() {
+        const rect = heroEl.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width; h = rect.height;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(260, (w * h) / 7000));
+        flakes = Array.from({ length: count }, () => makeFlake(true));
+        computeCover();
+        if (!stars.length) makeStars();
+      }
+
+      function burst(x, y) {
+        for (let i = 0; i < 26; i++) {
+          const f = makeFlake(false);
+          const a = Math.random() * Math.PI * 2;
+          const s = 1.5 + Math.random() * 3.5;
+          f.x = x; f.y = y; f.vx = Math.cos(a) * s; f.burstVy = Math.sin(a) * s - 1;
+          flakes.push(f);
+        }
+        if (flakes.length > 420) flakes.splice(0, flakes.length - 420);
+      }
+
+      function step(t = 0) {
+        ctx.clearRect(0, 0, w, h);
+        drawStars(t);
+        wind += (targetWind - wind) * 0.03;
+        targetWind *= 0.97;
+
+        for (const f of flakes) {
+          f.sway += f.swaySpeed;
+          // cursor repulsion
+          if (mouse.active) {
+            const dx = f.x - mouse.x, dy = f.y - mouse.y;
+            const dist2 = dx * dx + dy * dy, R = 120;
+            if (dist2 < R * R) {
+              const dist = Math.sqrt(dist2) || 1;
+              const force = (1 - dist / R) * 2.2 * (0.4 + f.depth);
+              f.vx += (dx / dist) * force;
+              if (f.burstVy !== undefined) f.burstVy += (dy / dist) * force * 0.5;
+            }
+          }
+          f.vx *= 0.94;
+          let vy = f.vy;
+          if (f.burstVy !== undefined) {
+            f.burstVy *= 0.95;
+            vy += f.burstVy;
+            if (Math.abs(f.burstVy) < 0.05) delete f.burstVy;
+          }
+          f.x += f.vx + Math.sin(f.sway) * 0.35 + wind * (0.5 + f.depth);
+          f.y += vy;
+
+          if (f.y > h + 10) { Object.assign(f, makeFlake(false)); }
+          if (f.x > w + 10) f.x = -10;
+          if (f.x < -10) f.x = w + 10;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${f.alpha})`;
+          ctx.fill();
+        }
+        raf = running ? requestAnimationFrame(step) : null;
+      }
+
+      heroEl.addEventListener('pointermove', (e) => {
+        const rect = heroEl.getBoundingClientRect();
+        const nx = e.clientX - rect.left;
+        if (mouse.active) targetWind += (nx - mouse.x) * 0.012;
+        targetWind = Math.max(-3, Math.min(3, targetWind));
+        mouse.x = nx; mouse.y = e.clientY - rect.top; mouse.active = true;
+      });
+      heroEl.addEventListener('pointerleave', () => { mouse.active = false; mouse.x = mouse.y = -9999; });
+      heroEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('a, button')) return;
+        const rect = heroEl.getBoundingClientRect();
+        burst(e.clientX - rect.left, e.clientY - rect.top);
+      });
+
+      new IntersectionObserver((entries) => {
+        running = entries[0].isIntersecting && !reduce;
+        if (running && !raf) raf = requestAnimationFrame(step);
+      }).observe(heroEl);
+
+      window.addEventListener('resize', resize);
+      resize();
+      if (reduce) { running = false; step(); } else { raf = requestAnimationFrame(step); }
+    })();
+
+
+    // Sticky topbar visibility
+    const topbar = document.getElementById('topbar');
+    const hero = document.querySelector('.hero');
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        topbar.classList.toggle('is-visible', !entry.isIntersecting);
+      });
+    }, { threshold: 0.15 });
+    heroObserver.observe(hero);
+
+    // Floorplans data (5 categories, 13 lots from N1-updated; preview maps to 5 available WebP drawings)
+    const plansData = [
+      {
+        category: 'Семейные',
+        items: [
+          { title: '3,5-комнатная · 80,5 м²', img: 'assets/img/4.3f8ced0f7946.webp', specs: ['Кухня-гостиная', '2 санузла', 'Гардеробная'] },
+          { title: '3,5-комнатная · 98,1 м²', img: 'assets/img/5.3e35ae38451a.webp', specs: ['Мастер-спальня', '2 санузла', 'Угловое остекление'] }
+        ]
+      },
+      {
+        category: 'С террасами',
+        items: [
+          { title: 'Студия · 37,8 м²', img: 'assets/img/1.5db405d1d297.webp', specs: ['Приватная терраса', 'Ниша под гардероб', 'Высокие окна'] },
+          { title: '1,5-комнатная · 69 м²', img: 'assets/img/4.3f8ced0f7946.webp', specs: ['Терраса 27,2 м²', 'Кухня-гостиная', '2 санузла'] },
+          { title: '2,5-комнатная · 84,2 м²', img: 'assets/img/5.3e35ae38451a.webp', specs: ['Терраса до 35 м²', 'Угловой обзор', 'Мастер-спальня'] }
+        ]
+      },
+      {
+        category: 'Со вторым светом',
+        items: [
+          { title: 'Студия · 41,2 м²', img: 'assets/img/1.5db405d1d297.webp', specs: ['Второй свет', 'Высокий потолок', 'Увеличенное остекление'] },
+          { title: '1,5-комнатная · 61,6 м²', img: 'assets/img/3.4b6892b371bc.webp', specs: ['Второй свет', 'Просторная гостиная', 'Гардеробная'] },
+          { title: '1,5-комнатная · 88,1 м²', img: 'assets/img/4.3f8ced0f7946.webp', specs: ['Двухуровневый объём', 'Видовые окна', '2 санузла'] }
+        ]
+      },
+      {
+        category: 'Компактные лоты',
+        items: [
+          { title: 'Студия · 23,4 м²', img: 'assets/img/1.5db405d1d297.webp', specs: ['Эргономичное зонирование', 'Лоджия', 'Удобный старт'] },
+          { title: 'Студия · 32,2 м²', img: 'assets/img/2.3705fffd755b.webp', specs: ['Кухня-гостиная', 'Ниша под хранение', 'Окна в тихий двор'] }
+        ]
+      },
+      {
+        category: 'Квартиры с 1 и 2 спальнями',
+        items: [
+          { title: '1-комнатная · 40,2 м²', img: 'assets/img/2.3705fffd755b.webp', specs: ['Кладовая / гардеробная 2,7 м²', 'Лоджия 3,8 м²', 'Кухня-гостиная'] },
+          { title: '1,5-комнатная · 55,8 м²', img: 'assets/img/3.4b6892b371bc.webp', specs: ['Спальня 13 м² + лоджия', 'Гардеробная', 'Кухня-гостиная'] },
+          { title: '2,5-комнатная · 65,8 м²', img: 'assets/img/4.3f8ced0f7946.webp', specs: ['2 изолированные спальни', '2 санузла', 'Гардеробная'] }
+        ]
+      }
+    ];
+
+    let currentCat = 0;
+    let currentSlide = 0;
+
+    const catNav = document.getElementById('catNav');
+    const lotCatLabel = document.getElementById('lotCatLabel');
+    const lotTitle = document.getElementById('lotTitle');
+    const lotSpecs = document.getElementById('lotSpecs');
+    const viewerImg = document.getElementById('viewerImg');
+    const viewerDots = document.getElementById('viewerDots');
+    const viewerCounter = document.getElementById('viewerCounter');
+    const viewerStage = document.getElementById('viewerStage');
+
+    function renderPlans() {
+      const group = plansData[currentCat];
+      const item = group.items[currentSlide];
+
+      lotCatLabel.textContent = group.category;
+      lotTitle.textContent = item.title;
+      lotSpecs.innerHTML = item.specs.map((s) => `<span class="spec-chip">${s}</span>`).join('');
+
+      viewerImg.style.opacity = '0.35';
+      setTimeout(() => {
+        viewerImg.src = item.img;
+        viewerImg.alt = `Планировка: ${item.title}`;
+        viewerImg.style.opacity = '1';
+      }, 90);
+
+      viewerCounter.textContent = `${currentSlide + 1} / ${group.items.length}`;
+
+      [...catNav.children].forEach((btn, idx) => {
+        btn.setAttribute('aria-pressed', String(idx === currentCat));
+      });
+
+      viewerDots.innerHTML = '';
+      group.items.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'viewer__dot';
+        dot.setAttribute('aria-label', `Вариант ${idx + 1}`);
+        dot.setAttribute('aria-current', String(idx === currentSlide));
+        dot.onclick = () => { currentSlide = idx; renderPlans(); };
+        viewerDots.appendChild(dot);
+      });
+    }
+
+    plansData.forEach((group, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-btn';
+      btn.innerHTML = `<span>${group.category}</span><span class="cat-btn__count">${group.items.length}</span>`;
+      btn.onclick = () => {
+        currentCat = idx;
+        currentSlide = 0;
+        renderPlans();
+      };
+      catNav.appendChild(btn);
+    });
+
+    function moveSlide(delta) {
+      const count = plansData[currentCat].items.length;
+      currentSlide = (currentSlide + delta + count) % count;
+      renderPlans();
+    }
+
+    document.getElementById('prevPlan').onclick = () => moveSlide(-1);
+    document.getElementById('nextPlan').onclick = () => moveSlide(1);
+
+    // Touch swipe on stage
+    let sx = 0, sy = 0;
+    viewerStage.addEventListener('touchstart', (e) => {
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    viewerStage.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) moveSlide(dx < 0 ? 1 : -1);
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+
+    function openLightbox() {
+      const group = plansData[currentCat];
+      const item = group.items[currentSlide];
+      lightboxTitle.textContent = `${group.category} · ${item.title}`;
+      lightboxImg.src = item.img;
+      lightboxImg.alt = item.title;
+      lightbox.classList.add('is-open');
+    }
+    function closeLightbox() { lightbox.classList.remove('is-open'); }
+
+    viewerStage.onclick = openLightbox;
+    viewerStage.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); }
+      if (e.key === 'ArrowLeft') moveSlide(-1);
+      if (e.key === 'ArrowRight') moveSlide(1);
+    };
+    document.getElementById('zoomLotBtn').onclick = openLightbox;
+    document.getElementById('closeLightbox').onclick = closeLightbox;
+    lightbox.onclick = (e) => { if (e.target === lightbox) closeLightbox(); };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Sync selected floorplan to booking form
+    const inputCategory = document.getElementById('inputCategory');
+    const selectedLotBanner = document.getElementById('selectedLotBanner');
+    const selectedLotText = document.getElementById('selectedLotText');
+    let chosenLotLabel = '';
+
+    document.getElementById('pickLotBtn').onclick = () => {
+      const group = plansData[currentCat];
+      const item = group.items[currentSlide];
+      chosenLotLabel = `${group.category} — ${item.title}`;
+      inputCategory.value = group.category;
+      selectedLotText.textContent = chosenLotLabel;
+      selectedLotBanner.classList.add('is-active');
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('inputName').focus(), 450);
+    };
+    document.getElementById('clearSelectedLot').onclick = () => {
+      chosenLotLabel = '';
+      selectedLotBanner.classList.remove('is-active');
+    };
+
+    // Smooth SVG viewBox toggle for location map
+    const mapEl = document.getElementById('districtmap');
+    const mapToggle = document.getElementById('mapToggle');
+    let animFrame = null;
+    const closeBox = [160, 180, 760, 520];
+    const wideBox = [20, 30, 1060, 790];
+
+    function animateViewBox(from, to, duration = 450) {
+      if (animFrame) cancelAnimationFrame(animFrame);
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const cur = from.map((v, i) => (v + (to[i] - v) * ease).toFixed(1));
+        mapEl.setAttribute('viewBox', cur.join(' '));
+        if (t < 1) animFrame = requestAnimationFrame(step);
+      }
+      animFrame = requestAnimationFrame(step);
+    }
+
+    mapToggle.onclick = () => {
+      const isWide = mapToggle.getAttribute('aria-pressed') === 'true';
+      mapToggle.setAttribute('aria-pressed', String(!isWide));
+      mapToggle.textContent = isWide ? 'Показать район' : 'Ближе к дому';
+      animateViewBox(isWide ? wideBox : closeBox, isWide ? closeBox : wideBox);
+    };
+
+    // Visit time pills
+    let selectedTime = 'В ближайшие дни';
+    document.querySelectorAll('.time-pill').forEach((pill) => {
+      pill.onclick = () => {
+        selectedTime = pill.dataset.time;
+        document.querySelectorAll('.time-pill').forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+      };
+    });
+
+    // Phone mask (+7 (___) ___-__-__)
+    const phoneInput = document.getElementById('inputPhone');
+    function formatPhone(val) {
+      let digits = val.replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits[0] === '8' || digits[0] === '7') digits = digits.slice(1);
+      digits = digits.slice(0, 10);
+      let res = '+7';
+      if (digits.length > 0) res += ' (' + digits.slice(0, 3);
+      if (digits.length >= 3) res += ')';
+      if (digits.length > 3) res += ' ' + digits.slice(3, 6);
+      if (digits.length > 6) res += '-' + digits.slice(6, 8);
+      if (digits.length > 8) res += '-' + digits.slice(8, 10);
+      return res;
+    }
+    phoneInput.addEventListener('input', (e) => {
+      e.target.value = formatPhone(e.target.value);
+    });
+
+    // Booking form preview submission
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingStatus = document.getElementById('bookingStatus');
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inputName').value.trim();
+      const phone = phoneInput.value.replace(/\D/g, '');
+      const pdChecked = document.getElementById('consentPd').checked;
+
+      bookingStatus.classList.remove('is-success');
+      if (!name) {
+        bookingStatus.textContent = 'Пожалуйста, укажите ваше имя.';
+        document.getElementById('inputName').focus();
+        return;
+      }
+      if (phone.length < 11) {
+        bookingStatus.textContent = 'Введите корректный 11-значный номер телефона.';
+        phoneInput.focus();
+        return;
+      }
+      if (!pdChecked) {
+        bookingStatus.textContent = 'Необходимо согласие на обработку персональных данных.';
+        return;
+      }
+
+      const summaryLot = chosenLotLabel || inputCategory.value;
+      bookingStatus.classList.add('is-success');
+      bookingStatus.textContent = `Превью-подтверждение: заявка для ${name} (${phoneInput.value}), интерес — «${summaryLot}», формат — «${selectedTime}». В боевой сборке данные отправятся в Roistat (api/main.php).`;
+    });
+
+    renderPlans();
+  </script>
+</body>
+</html>
