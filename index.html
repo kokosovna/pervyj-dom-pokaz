@@ -823,33 +823,26 @@
       color: var(--ink-2);
     }
 
-    /* District map (OSM-based, styled like the Talan reference) */
+    /* District map (OSM-based, interactive routes like the Talan reference) */
     .bm { display: grid; gap: 14px; }
     .bm__map {
       position: relative;
       aspect-ratio: 1600 / 1117;
       border-radius: var(--r-card);
       overflow: hidden;
+      overflow: clip;
       background: #F3F0EA;
       border: 1px solid var(--line);
       isolation: isolate;
-      overflow: clip;
     }
     .bm__layer {
       position: absolute;
       left: 0; top: 0;
       transform-origin: 0 0;
-      transition: transform 0.7s var(--ease);
+      transition: transform 0.38s var(--ease);
       will-change: transform;
       --inv: 1;
     }
-    .bm__pin, .bm__lbl, .bm__walk { transition: transform 0.7s var(--ease), opacity 0.35s ease; }
-    .bm__map.is-near .bm__lbl--far, .bm__map:not(.is-near) .bm__lbl--near { opacity: 0; visibility: hidden; }
-    .bm__map:not(.is-near) .bm__pin--metro, .bm__map:not(.is-near) .bm__walk, .bm__map:not(.is-near) .bm__over { opacity: 0; visibility: hidden; }
-    .bm__pin, .bm__lbl, .bm__walk, .bm__over { transition: transform 0.7s var(--ease), opacity 0.35s ease, visibility 0.35s; }
-    .bm__tag-extra, .bm__metro-extra { display: none; }
-    .bm__map:not(.is-near) .bm__tag-extra { display: inline; }
-    .bm__over { transition: opacity 0.35s ease; }
     .bm__base, .bm__over { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .bm__base { user-select: none; pointer-events: none; }
     .bm__zone {
@@ -861,66 +854,89 @@
       animation: bmPulse 3.2s ease-in-out infinite;
     }
     @keyframes bmPulse { 0%,100% { transform: scale(0.92); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 0.55; } }
-    .bm__route-bg { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
-    .bm__route { fill: none; stroke: #9A4D32; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 7 7; animation: walk 1.4s linear infinite; }
-    @keyframes walk { to { stroke-dashoffset: -28; } }
+    .bm__route-bg { fill: none; stroke: #fff; stroke-linecap: round; opacity: 0.9; }
+    .bm__route { fill: none; stroke: #9A4D32; stroke-linecap: round; }
+    .bm__route.is-drawn { animation: bmDash 1.4s linear infinite; }
+    @keyframes bmDash { to { stroke-dashoffset: var(--dash-shift, -28); } }
 
     .bm__lbl {
       position: absolute;
       transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--inv));
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #6F675F;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
+      font-size: 11.5px; font-weight: 500; color: #6F675F; letter-spacing: 0.01em; white-space: nowrap;
       text-shadow: 0 0 3px #F3F0EA, 0 0 3px #F3F0EA, 0 0 2px #F3F0EA;
       pointer-events: none;
+      transition: transform 0.38s var(--ease), opacity 0.25s ease, visibility 0.25s;
     }
-    .bm__pin { position: absolute; transform: translate(-50%, -50%) scale(var(--inv)); z-index: 3; }
+    .bm__map.is-near .bm__lbl--far, .bm__map:not(.is-near) .bm__lbl--near { opacity: 0; visibility: hidden; }
+
+    .bm__pin { position: absolute; transform: translate(-50%, -50%) scale(var(--inv)); transition: transform 0.38s var(--ease), opacity 0.25s ease, visibility 0.25s; }
+    .bm__pin--home { z-index: 6; }
     .bm__home {
       display: grid; place-items: center;
       width: 56px; height: 56px; border-radius: 50%;
       background: #121110;
-      box-shadow: 0 0 0 5px rgba(255,255,255,0.9), 0 14px 26px -10px rgba(18,17,16,0.55);
+      box-shadow: 0 0 0 5px rgba(255,255,255,0.92), 0 14px 26px -10px rgba(18,17,16,0.55);
+      transition: width 0.25s var(--ease), height 0.25s var(--ease);
     }
+    .bm__map.is-wide .bm__home { width: 46px; height: 46px; }
+    .bm__map.is-wide .bm__home img { width: 20px; }
+    .bm__map.is-wide .bm__poi-dot { width: 34px; height: 34px; }
+    .bm__map.is-wide .bm__poi-dot svg { width: 17px; height: 17px; }
+    .bm__map.is-wide .bm__poi-dot b { font-size: 15px; }
     .bm__home img { width: 24px; height: auto; }
-    .bm__metro {
-      display: grid; place-items: center;
-      width: 34px; height: 34px; border-radius: 50%;
-      background: #9A4D32; color: #fff;
-      font-family: "Jost", sans-serif; font-weight: 700; font-size: 16px;
-      box-shadow: 0 0 0 4px #fff, 0 10px 20px -8px rgba(18,17,16,0.45);
-    }
     .bm__tag {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      white-space: nowrap;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      position: absolute; top: 50%; transform: translateY(-50%);
+      white-space: nowrap; padding: 7px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
       box-shadow: 0 8px 20px -10px rgba(18,17,16,0.4);
     }
     .bm__pin--home .bm__tag { left: calc(100% + 12px); }
-    .bm__pin--metro .bm__tag { right: calc(100% + 10px); }
     .bm__tag--dark { background: #121110; color: #fff; }
-    .bm__tag--light { background: #fff; color: #121110; }
-    .bm__walk {
-      position: absolute;
-      transform: translate(-50%, 0) scale(var(--inv));
-      transform-origin: 50% 0;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #F4E9DA;
-      color: #463327;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      z-index: 2;
+
+    /* POI pins */
+    .bm__poi { z-index: 4; border: 0; padding: 0; background: none; cursor: pointer; }
+    .bm__poi-dot {
+      display: grid; place-items: center;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #fff; color: #9A4D32;
+      box-shadow: 0 6px 16px -6px rgba(18,17,16,0.35), 0 0 0 1px rgba(18,17,16,0.06);
+      transition: background-color 0.25s, color 0.25s, transform 0.25s var(--ease);
     }
+    .bm__poi-dot svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .bm__poi-dot b { font-family: "Jost", sans-serif; font-weight: 700; font-size: 17px; line-height: 1; }
+    .bm__poi:hover .bm__poi-dot { transform: scale(1.08); }
+    .bm__poi.is-active { z-index: 7; }
+    .bm__poi.is-active .bm__poi-dot { background: #9A4D32; color: #fff; transform: scale(1.12); }
+    .bm__poi-tip {
+      position: absolute; left: 50%; bottom: calc(100% + 10px);
+      transform: translateX(-50%) translateY(4px);
+      white-space: nowrap; padding: 7px 12px; border-radius: 999px;
+      background: #fff; color: #121110; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 24px -10px rgba(18,17,16,0.4);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+    .bm__poi:focus-visible .bm__poi-tip, .bm__map:not(.is-wide) .bm__poi.is-active .bm__poi-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (hover: hover) { .bm__poi:hover .bm__poi-tip { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    .bm__poi--below .bm__poi-tip { bottom: auto; top: calc(100% + 10px); transform: translateX(-50%) translateY(-4px); }
+    .bm__poi--below:focus-visible .bm__poi-tip, .bm__map:not(.is-wide) .bm__poi--below.is-active .bm__poi-tip { transform: translateX(-50%) translateY(0); }
+    @media (hover: hover) { .bm__poi--below:hover .bm__poi-tip { transform: translateX(-50%) translateY(0); } }
+    .bm__poi.is-hidden, .bm__poi.is-edge { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .bm__walk {
+      position: absolute; z-index: 5;
+      transform: translate(-50%, -50%) scale(var(--inv));
+      padding: 4px 10px; border-radius: 999px;
+      background: #F4E9DA; color: #463327;
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 6px 14px -8px rgba(18,17,16,0.4);
+      opacity: 0; transition: transform 0.38s var(--ease), opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .bm__walk.is-on { opacity: 1; }
+
     .bm__toggle {
-      position: absolute; right: 16px; bottom: 16px; z-index: 5;
+      position: absolute; right: 14px; bottom: 14px; z-index: 9;
       padding: 10px 18px; border-radius: 999px;
       border: 1px solid rgba(18,17,16,0.14); background: #fff; color: var(--ink);
       font-size: 14px; font-weight: 600;
@@ -929,34 +945,57 @@
     }
     .bm__toggle:hover { background: var(--ink); color: #fff; }
     .bm__copy {
-      position: absolute; left: 12px; bottom: 10px; z-index: 5;
+      position: absolute; left: 12px; bottom: 10px; z-index: 9;
       margin: 0; padding: 3px 8px; border-radius: 6px;
-      background: rgba(255,255,255,0.78);
-      font-size: 10.5px; color: #6F675F;
+      background: rgba(255,255,255,0.8); font-size: 10.5px; color: #6F675F;
     }
     .bm__copy a { color: inherit; }
+
+    .bm__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bm__chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px 8px 10px; border-radius: 999px;
+      border: 1px solid rgba(18,17,16,0.14); background-color: #fff; color: var(--ink);
+      font-size: 13.5px; font-weight: 500;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bm__chip svg { width: 16px; height: 16px; fill: none; stroke: #9A4D32; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bm__chip b { font-family: "Jost", sans-serif; color: #9A4D32; font-size: 14px; }
+    .bm__chip small { color: var(--ink-3); font-size: 12.5px; }
+    .bm__chip:hover { border-color: var(--ink); }
+    .bm__chip[aria-pressed="true"],
+    .bm__chip[aria-pressed="true"]:hover,
+    .bm__chip[aria-pressed="true"]:active,
+    .bm__chip[aria-pressed="true"]:focus,
+    .bm__chip[aria-pressed="true"]:focus-visible { background-color: #121110; color: #fff; border-color: #121110; }
+    .bm__chip[aria-pressed="true"] svg { stroke: #F4E9DA; }
+    .bm__chip[aria-pressed="true"] b { color: #F4E9DA; }
+    .bm__chip[aria-pressed="true"] small { color: rgba(255,255,255,0.72); }
+
     .bm__route-link {
-      justify-self: start;
-      font-size: 15px; font-weight: 600; color: var(--ink);
-      text-decoration: none;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 2px;
+      justify-self: start; font-size: 15px; font-weight: 600; color: var(--ink);
+      text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px;
     }
     .bm__route-link:hover { color: var(--accent); }
+
     @media (max-width: 720px) {
-      .bm__map { aspect-ratio: 4 / 5; }
+      .bm__map { aspect-ratio: 1 / 1; }
       .bm__lbl { font-size: 10.5px; }
       .bm__home { width: 48px; height: 48px; }
       .bm__tag { font-size: 12px; padding: 6px 10px; }
       .bm__pin--home .bm__tag { left: 50%; top: auto; bottom: calc(100% + 10px); transform: translateX(-50%); }
-      .bm__pin--metro .bm__tag { right: auto; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); }
-      .bm__map:not(.is-near) .bm__tag-extra { display: none; }
-      .bm__copy { left: auto; right: 12px; bottom: 62px; }
-      .bm__walk { display: none; }
-      .bm__metro-extra { display: inline; }
+      .bm__poi--metro .bm__poi-tip { bottom: auto; top: calc(100% + 10px); transform: translateX(-50%) translateY(-4px); }
+      .bm__poi--metro.is-active .bm__poi-tip { transform: translateX(-50%) translateY(0); }
+      .bm__poi-dot { width: 36px; height: 36px; }
+      .bm__toggle { right: 10px; bottom: 10px; padding: 8px 14px; font-size: 13px; }
+      .bm__copy { left: 10px; bottom: 10px; }
+      .bm__chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      .bm__chips::-webkit-scrollbar { display: none; }
+      .bm__chip { flex: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .bm__layer { transition: none; }
+      .bm__layer, .bm__pin, .bm__lbl, .bm__walk { transition: none; }
+      .bm__route.is-drawn, .bm__zone { animation: none; }
     }
 
 
@@ -1482,41 +1521,39 @@
         </div>
 
         <div class="bm">
-          <div class="bm__map is-near" id="bmMap" role="img" aria-label="Карта района: ЖК «Первый дом в Нижнем» и станция метро «Чкаловская»">
+          <div class="bm__map" id="bmMap" aria-label="Карта района: ЖК «Первый дом в Нижнем» и инфраструктура рядом">
             <div class="bm__layer" id="bmLayer">
               <img class="bm__base" src="assets/img/map-district.svg" alt="" width="1600" height="1117" loading="lazy">
               <svg class="bm__over" viewBox="0 0 1600 1117" preserveAspectRatio="none" aria-hidden="true">
-                <circle class="bm__zone" cx="784.4" cy="670.2" r="78"/>
-                <path class="bm__route-bg" d="M733.6 686.1 Q760 703 784.4 670.2"/>
-                <path class="bm__route" d="M733.6 686.1 Q760 703 784.4 670.2"/>
+                <circle class="bm__zone" cx="832" cy="687" r="78"/>
+                <path class="bm__route-bg" id="bmRouteBg" d=""/>
+                <path class="bm__route" id="bmRoute" d=""/>
               </svg>
 
               <span class="bm__lbl bm__lbl--near" style="left:46.78%;top:48.5%;--r:-79.5deg">ул. Октябрьской Революции</span>
               <span class="bm__lbl bm__lbl--near" style="left:55.15%;top:45.04%;--r:-79.7deg">Витебская ул.</span>
-              <span class="bm__lbl bm__lbl--near" style="left:60.6%;top:44.6%;--r:-74.6deg">ул. Анатолия Григорьева</span>
               <span class="bm__lbl bm__lbl--near" style="left:44.4%;top:76%;--r:-79.6deg">ул. Октябрьской Революции</span>
               <span class="bm__lbl bm__lbl--far" style="left:43.15%;top:86.47%;--r:72deg">ул. Октябрьской Революции</span>
               <span class="bm__lbl bm__lbl--far" style="left:54.61%;top:15.34%;--r:-52.7deg">ул. Чкалова</span>
               <span class="bm__lbl bm__lbl--far" style="left:57.17%;top:27.78%;--r:-80.3deg">Витебская ул.</span>
               <span class="bm__lbl bm__lbl--far" style="left:67.96%;top:80.3%;--r:-79.7deg">ул. Июльских Дней</span>
               <span class="bm__lbl bm__lbl--far" style="left:89.81%;top:29.44%;--r:-62.5deg">Интернациональная ул.</span>
-              <span class="bm__lbl bm__lbl--far" style="left:23.29%;top:43.04%;--r:-68.7deg">ул. Обухова</span>
 
-              <div class="bm__pin bm__pin--home" style="left:49.03%;top:60%">
+              <div class="bm__pin bm__pin--home" style="left:52%;top:61.5%">
                 <span class="bm__home"><img src="assets/img/n1-mark.svg" alt=""></span>
-                <span class="bm__tag bm__tag--dark">Первый дом в Нижнем<span class="bm__tag-extra"> · 1 мин до метро</span></span>
+                <span class="bm__tag bm__tag--dark">Первый дом в Нижнем</span>
               </div>
-              <div class="bm__pin bm__pin--metro" style="left:45.85%;top:61.42%">
-                <span class="bm__metro">М</span>
-                <span class="bm__tag bm__tag--light">м. Чкаловская<span class="bm__metro-extra"> · 1 мин</span></span>
-              </div>
-              <span class="bm__walk" style="left:47.6%;top:64.2%">1 мин пешком</span>
+
+              <div class="bm__pois" id="bmPois"></div>
+              <span class="bm__walk" id="bmWalk"></span>
             </div>
 
-            <button type="button" class="bm__toggle" id="bmToggle" aria-pressed="false">Показать район</button>
+            <button type="button" class="bm__toggle" id="bmToggle" aria-pressed="false">Весь район</button>
             <p class="bm__copy">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">участники OpenStreetMap</a></p>
           </div>
-          <a class="bm__route-link" href="https://yandex.ru/maps/?rtext=~56.3100%2C43.9382&amp;rtt=pd" target="_blank" rel="noopener">Построить маршрут в Яндекс Картах →</a>
+
+          <div class="bm__chips" id="bmChips" role="group" aria-label="Что рядом с домом"></div>
+          <a class="bm__route-link" href="https://yandex.ru/maps/?rtext=~56.3098%2C43.9391&amp;rtt=pd" target="_blank" rel="noopener">Построить маршрут в Яндекс Картах →</a>
         </div>
         </div>
       </div>
@@ -2036,43 +2073,190 @@
       selectedLotBanner.classList.remove('is-active');
     };
 
-    // District map: zoom/center layer around the complex
+    // District map: interactive POIs with animated routes from the complex
     (function () {
       const map = document.getElementById('bmMap');
       const layer = document.getElementById('bmLayer');
       const btn = document.getElementById('bmToggle');
-      if (!map || !layer || !btn) return;
+      const poisBox = document.getElementById('bmPois');
+      const chipsBox = document.getElementById('bmChips');
+      const route = document.getElementById('bmRoute');
+      const routeBg = document.getElementById('bmRouteBg');
+      const walk = document.getElementById('bmWalk');
+      if (!map || !layer) return;
+
       const IW = 1600, IH = 1117;
-      const focus = { x: 0.474, y: 0.607 };   // between the complex and the metro
-      let wide = false;
-      function layout() {
+      const HOME = { x: 0.52, y: 0.615 };
+      const ICONS = {
+        metro: '<b>М</b>',
+        park: '<svg viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></svg>',
+        square: '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19l8-8"/></svg>',
+        school: '<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+        kids: '<svg viewBox="0 0 24 24"><rect x="4" y="12" width="7" height="7" rx="1.5"/><rect x="13" y="12" width="7" height="7" rx="1.5"/><rect x="8.5" y="4" width="7" height="7" rx="1.5"/></svg>',
+        sport: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6"/><ellipse cx="12" cy="12" rx="4" ry="2.5"/></svg>',
+        market: '<svg viewBox="0 0 24 24"><path d="M4 10h16l-2 9H6z"/><path d="M8 10l4-6 4 6"/></svg>',
+        med: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v8M8 12h8"/></svg>'
+      };
+      // Coordinates from OpenStreetMap, walking time ≈ straight distance × 1.25 at 75 m/min
+      const POIS = [
+        { id: 'metro',    icon: 'metro',  name: 'м. Чкаловская',               min: 1,  x: 0.4585, y: 0.6142 },
+        { id: 'park',     icon: 'park',   name: 'Парк имени 1 Мая',            min: 5,  x: 0.3401, y: 0.5412 },
+        { id: 'square',   icon: 'square', name: 'Сквер им. Чкалова',           min: 5,  x: 0.4640, y: 0.3783 },
+        { id: 'kids14',   icon: 'kids',   name: 'Детский сад № 14',            min: 4,  x: 0.4304, y: 0.4762 },
+        { id: 'kids6',    icon: 'kids',   name: 'Детский сад № 6 «Светлячок»', min: 7,  x: 0.6403, y: 0.3544 },
+        { id: 'school52', icon: 'school', name: 'Школа № 52',                  min: 8,  x: 0.5372, y: 0.2584 },
+        { id: 'school96', icon: 'school', name: 'Школа № 96',                  min: 13, x: 0.1246, y: 0.5354 }
+      ];
+
+      const pinEls = {}, chipEls = {};
+      POIS.forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bm__pin bm__poi' + (p.id === 'metro' ? ' bm__poi--metro' : '');
+        b.style.left = (p.x * 100) + '%';
+        b.style.top = (p.y * 100) + '%';
+        b.setAttribute('aria-label', `${p.name}, ${p.min} мин пешком`);
+        b.innerHTML = `<span class="bm__poi-dot">${ICONS[p.icon]}</span><span class="bm__poi-tip">${p.name}</span>`;
+        b.addEventListener('click', () => select(p.id));
+        poisBox.appendChild(b);
+        pinEls[p.id] = b;
+
+        const c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'bm__chip';
+        c.setAttribute('aria-pressed', 'false');
+        c.innerHTML = `${p.icon === 'metro' ? '<b>М</b>' : ICONS[p.icon]}<span>${p.name}</span><small>${p.min} мин</small>`;
+        c.addEventListener('click', () => select(p.id));
+        chipsBox.appendChild(c);
+        chipEls[p.id] = c;
+      });
+
+      let active = 'metro', wide = false, zoom = 1;
+
+      function curve(p) {
+        const x1 = HOME.x * IW, y1 = HOME.y * IH, x2 = p.x * IW, y2 = p.y * IH;
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+        // bend downward when going left so routes clear the home label above N1 on mobile
+        const sign = dx < 0 ? -1 : 1;
+        const bend = Math.min(90, len * 0.22) * sign;
+        const cx = mx - (dy / len) * bend, cy = my + (dx / len) * bend;
+        // point on curve at t = 0.5
+        const qx = 0.25 * x1 + 0.5 * cx + 0.25 * x2, qy = 0.25 * y1 + 0.5 * cy + 0.25 * y2;
+        return { d: `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`, mid: { x: qx / IW, y: qy / IH } };
+      }
+
+      function drawRoute(p) {
+        const c = curve(p);
+        route.classList.remove('is-drawn');
+        route.setAttribute('d', c.d); routeBg.setAttribute('d', c.d);
+        const k = (parseFloat(layer.style.width) / IW) * zoom || 1;   // viewBox units -> screen px
+        const sw = 1 / k;
+        route.style.strokeWidth = (3 * sw).toFixed(2); routeBg.style.strokeWidth = (8 * sw).toFixed(2);
+        const L = route.getTotalLength();
+        route.style.transition = 'none';
+        route.style.strokeDasharray = `${L} ${L}`;
+        route.style.strokeDashoffset = L;
+        routeBg.style.transition = 'none';
+        routeBg.style.strokeDasharray = `${L} ${L}`;
+        routeBg.style.strokeDashoffset = L;
+        route.getBoundingClientRect();
+        route.style.transition = 'stroke-dashoffset 0.5s cubic-bezier(.16,1,.3,1)';
+        routeBg.style.transition = 'stroke-dashoffset 0.5s cubic-bezier(.16,1,.3,1)';
+        route.style.strokeDashoffset = 0; routeBg.style.strokeDashoffset = 0;
+        clearTimeout(drawRoute.t);
+        clearTimeout(drawRoute.wt);
+        drawRoute.t = setTimeout(() => {
+          const dash = (7 * sw).toFixed(1);
+          route.style.transition = 'none';
+          route.style.strokeDasharray = `${dash} ${dash}`;
+          route.style.strokeDashoffset = 0;
+          route.style.setProperty('--dash-shift', (-dash * 4) + 'px');
+          route.classList.add('is-drawn');
+        }, 540);
+        walk.textContent = `${p.min} мин пешком`;
+        const small = map.clientWidth < 480;
+        // short routes: push the chip below the line and slightly toward the POI so it clears N1
+        const screenLen = route.getTotalLength() * k;
+        let wx = c.mid.x, wy = c.mid.y;
+        if (screenLen < 130) {
+          wy += 54 / (parseFloat(layer.style.height) * zoom);
+          wx += (p.x - HOME.x) * 0.16;
+        }
+        walk.style.left = (wx * 100) + '%';
+        walk.style.top = (wy * 100) + '%';
+        walk.classList.remove('is-on');
+        // on mobile metro, tooltip sits below M pin; avoid overlapping walk chip right under it
+        if (!wide && !(small && p.id === 'metro')) drawRoute.wt = setTimeout(() => walk.classList.add('is-on'), 220);
+      }
+
+      function fit() {
         const cw = map.clientWidth, ch = map.clientHeight;
         const cover = Math.max(cw / IW, ch / IH);
-        const zoom = wide ? 1 : (cw < 480 ? 3.2 : 1.85);
-        const lw = IW * cover, lh = IH * cover;           // base layer = cover size
+        const lw = IW * cover, lh = IH * cover;
         layer.style.width = lw + 'px';
         layer.style.height = lh + 'px';
+        const small = cw < 480;
+        const maxZ = small ? 2.4 : (active === 'metro' ? 2.3 : 1.85);
+        let fx, fy;
+        if (wide) { zoom = 1; fx = small ? 0.45 : HOME.x; fy = 0.50; }
+        else {
+          const p = POIS.find((q) => q.id === active);
+          // frame both the home and the selected point with padding
+          const padX = small ? 84 : 110, padY = small ? 100 : 90;
+          const spanX = Math.abs(p.x - HOME.x) * lw, spanY = Math.abs(p.y - HOME.y) * lh;
+          const zx = (cw - padX * 2) / Math.max(spanX, 1), zy = (ch - padY * 2) / Math.max(spanY, 1);
+          zoom = Math.max(1, Math.min(maxZ, zx, zy));
+          fx = (p.x + HOME.x) / 2; fy = (p.y + HOME.y) / 2;
+        }
         const sw = lw * zoom, sh = lh * zoom;
-        let tx = cw / 2 - focus.x * sw;
-        let ty = ch / 2 - focus.y * sh;
+        let tx = cw / 2 - fx * sw, ty = ch / 2 - fy * sh;
         tx = Math.min(0, Math.max(cw - sw, tx));
         ty = Math.min(0, Math.max(ch - sh, ty));
         layer.style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
         layer.style.setProperty('--inv', (1 / zoom).toFixed(4));
-        map.classList.toggle('is-near', !wide);
+        map.classList.toggle('is-near', zoom > 1.4);
+        map.classList.toggle('is-wide', wide);
+        // hide metro only when its pin would physically collide with the home pin
+        const mp = POIS[0];
+        const metroDist = Math.hypot((HOME.x - mp.x) * sw, (HOME.y - mp.y) * sh);
+        pinEls.metro.classList.toggle('is-hidden', metroDist < 38 && active !== 'metro');
+        // hide inactive pins that would be cut by the map edge; flip tooltips below when near top edge
+        POIS.forEach((q) => {
+          const px = tx + q.x * sw, py = ty + q.y * sh;
+          pinEls[q.id].classList.toggle('bm__poi--below', py < 68);
+          if (q.id === 'metro') return;
+          const out = px < 24 || py < 24 || px > cw - 24 || py > ch - 24;
+          pinEls[q.id].classList.toggle('is-edge', out && q.id !== active);
+        });
         map.scrollLeft = 0; map.scrollTop = 0;
       }
+
+      function select(id) {
+        active = id; wide = false;
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = 'Весь район';
+        Object.entries(pinEls).forEach(([k, el]) => el.classList.toggle('is-active', k === id));
+        Object.entries(chipEls).forEach(([k, el]) => el.setAttribute('aria-pressed', String(k === id)));
+        fit();
+        drawRoute(POIS.find((q) => q.id === id));
+      }
+
       btn.addEventListener('click', () => {
         wide = !wide;
         btn.setAttribute('aria-pressed', String(wide));
-        btn.textContent = wide ? 'Ближе к дому' : 'Показать район';
-        layout();
+        btn.textContent = wide ? 'Ближе к дому' : 'Весь район';
+        fit();
+        drawRoute(POIS.find((q) => q.id === active));
       });
+
       layer.style.transition = 'none';
-      layout();
+      select('metro');
       requestAnimationFrame(() => { layer.style.transition = ''; });
-      let rt; window.addEventListener('resize', () => { layout(); clearTimeout(rt); rt = setTimeout(layout, 250); });
-      if ('ResizeObserver' in window) new ResizeObserver(layout).observe(map);
+      let rt;
+      const relayout = () => { fit(); clearTimeout(rt); rt = setTimeout(() => { fit(); drawRoute(POIS.find((q) => q.id === active)); }, 250); };
+      window.addEventListener('resize', relayout);
+      if ('ResizeObserver' in window) new ResizeObserver(() => fit()).observe(map);
     })();
 
     // Visit time pills
