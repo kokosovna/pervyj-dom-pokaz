@@ -823,74 +823,142 @@
       color: var(--ink-2);
     }
 
-    .district-card {
+    /* District map (OSM-based, styled like the Talan reference) */
+    .bm { display: grid; gap: 14px; }
+    .bm__map {
       position: relative;
+      aspect-ratio: 1600 / 1117;
       border-radius: var(--r-card);
       overflow: hidden;
-      background: #EBE5DC;
+      background: #F3F0EA;
       border: 1px solid var(--line);
+      isolation: isolate;
+      overflow: clip;
     }
-    .district-card svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .route-flow {
-      stroke-dasharray: 8 8;
-      animation: walk 1.6s linear infinite;
-    }
-    @keyframes walk {
-      to { stroke-dashoffset: -32; }
-    }
-    .district-card__bar {
+    .bm__layer {
       position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      left: 0; top: 0;
+      transform-origin: 0 0;
+      transition: transform 0.7s var(--ease);
+      will-change: transform;
+      --inv: 1;
+    }
+    .bm__pin, .bm__lbl, .bm__walk { transition: transform 0.7s var(--ease), opacity 0.35s ease; }
+    .bm__map.is-near .bm__lbl--far, .bm__map:not(.is-near) .bm__lbl--near { opacity: 0; visibility: hidden; }
+    .bm__map:not(.is-near) .bm__pin--metro, .bm__map:not(.is-near) .bm__walk, .bm__map:not(.is-near) .bm__over { opacity: 0; visibility: hidden; }
+    .bm__pin, .bm__lbl, .bm__walk, .bm__over { transition: transform 0.7s var(--ease), opacity 0.35s ease, visibility 0.35s; }
+    .bm__tag-extra, .bm__metro-extra { display: none; }
+    .bm__map:not(.is-near) .bm__tag-extra { display: inline; }
+    .bm__over { transition: opacity 0.35s ease; }
+    .bm__base, .bm__over { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .bm__base { user-select: none; pointer-events: none; }
+    .bm__zone {
+      fill: rgba(154, 77, 50, 0.08);
+      stroke: rgba(154, 77, 50, 0.35);
+      stroke-width: 1.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bmPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes bmPulse { 0%,100% { transform: scale(0.92); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 0.55; } }
+    .bm__route-bg { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
+    .bm__route { fill: none; stroke: #9A4D32; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 7 7; animation: walk 1.4s linear infinite; }
+    @keyframes walk { to { stroke-dashoffset: -28; } }
+
+    .bm__lbl {
+      position: absolute;
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--inv));
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #6F675F;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      text-shadow: 0 0 3px #F3F0EA, 0 0 3px #F3F0EA, 0 0 2px #F3F0EA;
       pointer-events: none;
     }
-    .district-card__legend {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 9px 14px;
+    .bm__pin { position: absolute; transform: translate(-50%, -50%) scale(var(--inv)); z-index: 3; }
+    .bm__home {
+      display: grid; place-items: center;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #121110;
+      box-shadow: 0 0 0 5px rgba(255,255,255,0.9), 0 14px 26px -10px rgba(18,17,16,0.55);
+    }
+    .bm__home img { width: 24px; height: auto; }
+    .bm__metro {
+      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #9A4D32; color: #fff;
+      font-family: "Jost", sans-serif; font-weight: 700; font-size: 16px;
+      box-shadow: 0 0 0 4px #fff, 0 10px 20px -8px rgba(18,17,16,0.45);
+    }
+    .bm__tag {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+      padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
       font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 8px 24px -10px rgba(18, 17, 16, 0.2);
-    }
-    .legend-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .legend-dot i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .map-toggle {
-      pointer-events: auto;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(18, 17, 16, 0.16);
-      background: #fff;
-      color: var(--ink);
-      font-size: 14px;
       font-weight: 600;
-      box-shadow: 0 8px 24px -10px rgba(18, 17, 16, 0.25);
+      box-shadow: 0 8px 20px -10px rgba(18,17,16,0.4);
+    }
+    .bm__pin--home .bm__tag { left: calc(100% + 12px); }
+    .bm__pin--metro .bm__tag { right: calc(100% + 10px); }
+    .bm__tag--dark { background: #121110; color: #fff; }
+    .bm__tag--light { background: #fff; color: #121110; }
+    .bm__walk {
+      position: absolute;
+      transform: translate(-50%, 0) scale(var(--inv));
+      transform-origin: 50% 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #F4E9DA;
+      color: #463327;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .bm__toggle {
+      position: absolute; right: 16px; bottom: 16px; z-index: 5;
+      padding: 10px 18px; border-radius: 999px;
+      border: 1px solid rgba(18,17,16,0.14); background: #fff; color: var(--ink);
+      font-size: 14px; font-weight: 600;
+      box-shadow: 0 8px 24px -10px rgba(18,17,16,0.3);
       transition: background-color 0.2s, color 0.2s;
     }
-    .map-toggle:hover { background: var(--ink); color: #fff; }
+    .bm__toggle:hover { background: var(--ink); color: #fff; }
+    .bm__copy {
+      position: absolute; left: 12px; bottom: 10px; z-index: 5;
+      margin: 0; padding: 3px 8px; border-radius: 6px;
+      background: rgba(255,255,255,0.78);
+      font-size: 10.5px; color: #6F675F;
+    }
+    .bm__copy a { color: inherit; }
+    .bm__route-link {
+      justify-self: start;
+      font-size: 15px; font-weight: 600; color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+    }
+    .bm__route-link:hover { color: var(--accent); }
+    @media (max-width: 720px) {
+      .bm__map { aspect-ratio: 4 / 5; }
+      .bm__lbl { font-size: 10.5px; }
+      .bm__home { width: 48px; height: 48px; }
+      .bm__tag { font-size: 12px; padding: 6px 10px; }
+      .bm__pin--home .bm__tag { left: 50%; top: auto; bottom: calc(100% + 10px); transform: translateX(-50%); }
+      .bm__pin--metro .bm__tag { right: auto; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); }
+      .bm__map:not(.is-near) .bm__tag-extra { display: none; }
+      .bm__copy { left: auto; right: 12px; bottom: 62px; }
+      .bm__walk { display: none; }
+      .bm__metro-extra { display: inline; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bm__layer { transition: none; }
+    }
+
 
     /* 7. BOOKING FORM (like Balance Towers .quiz) */
     .booking {
@@ -1174,6 +1242,21 @@
     .mobile-dock .btn { width: 100%; min-height: 48px; }
 
     /* Responsive */
+    .section-head--center .tag { align-self: center; }
+    @media (min-width: 1025px) {
+      .plans { min-height: 100svh; display: flex; align-items: center; padding-block: max(84px, 9svh) clamp(24px, 4svh, 48px); }
+      .plans__grid { width: var(--wrap); margin-inline: auto; align-items: center; }
+      .plans__info { gap: clamp(10px, 1.6svh, 16px); }
+      .plans .h2 { font-size: clamp(26px, min(2.6vw, 4.6svh), 42px); }
+      .plans .lead { font-size: 15px; }
+      .plans .lot-card { padding: 16px 20px; gap: 10px; }
+      .plans .lot-card__title { font-size: clamp(20px, 1.8vw, 26px); }
+      .plans .btn { min-height: 46px; }
+      .viewer { padding: clamp(14px, 2svh, 22px); }
+      .viewer__stage { min-height: 0; height: calc(100svh - max(84px, 9svh) - clamp(24px, 4svh, 48px) - 150px); max-height: 640px; padding: 14px; }
+      .viewer__stage img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); max-height: none; object-fit: contain; }
+      .viewer__bar { margin-top: 12px; }
+    }
     @media (max-width: 1120px) {
       .cards { grid-template-columns: repeat(2, 1fr); }
       .card { aspect-ratio: 4 / 3; }
@@ -1318,13 +1401,13 @@
           </article>
           <article class="pillar">
             <div class="pillar__eyebrow">02 · На объекте</div>
-            <h3>Архитектура и детали</h3>
-            <p>Познакомим с материалами фасада, входными группами, инженерными решениями и видами из окон именно тех этажей, которые вам интересны.</p>
+            <h3>Качество строительства</h3>
+            <p>Покажем вживую материалы фасада, входные группы, инженерные решения и отделку — вы сами оцените, как построен дом.</p>
           </article>
           <article class="pillar">
             <div class="pillar__eyebrow">03 · После осмотра</div>
-            <h3>Индивидуальные условия</h3>
-            <p>Обсудим стоимость понравившихся лотов, семейную ипотеку от 6%, рассрочку и выгоду при покупке квартиры с паркингом.</p>
+            <h3>Условия покупки</h3>
+            <p>Обсудим стоимость понравившихся квартир, доступные способы оплаты и поможем подобрать вариант, который подойдёт именно вам.</p>
           </article>
         </div>
       </div>
@@ -1336,7 +1419,7 @@
         <div class="plans__info">
           <span class="tag">Коллекция лотов</span>
           <h2 class="h2">Какую квартиру вы хотели бы посмотреть?</h2>
-          <p class="lead">Сравните планировки и отметьте те, которые хотите подробнее обсудить на показе. Менеджер также подготовит закрытую подборку дополнительных лотов под ваш запрос.</p>
+          <p class="lead">Сравните планировки и отметьте те, которые хотите обсудить на показе. Менеджер подготовит и дополнительные варианты под ваш запрос.</p>
 
           <nav class="cats" aria-label="Категории планировок" id="catNav"></nav>
 
@@ -1364,7 +1447,7 @@
               <button type="button" class="icon-btn" id="nextPlan" aria-label="Следующая планировка">→</button>
             </div>
           </div>
-          <p class="viewer__note">* Превью: в качестве иллюстраций показаны базовые схемы из архива; при сборке подключаются все 13 оригинальных чертежей.</p>
+          <p class="viewer__note" hidden>* Превью: в качестве иллюстраций показаны базовые схемы из архива; при сборке подключаются все 13 оригинальных чертежей.</p>
         </div>
       </div>
     </section>
@@ -1398,59 +1481,43 @@
           </ul>
         </div>
 
-        <div class="district-card">
-          <svg id="districtmap" viewBox="160 180 760 520" role="img" aria-label="Схема расположения ЖК Первый дом в Нижнем у метро Чкаловская">
-            <rect width="1100" height="860" fill="#EAE3D7"/>
-            <!-- District blocks -->
-            <rect x="60" y="70" width="260" height="190" rx="14" fill="#DFD7CA"/>
-            <rect x="370" y="70" width="310" height="190" rx="14" fill="#DFD7CA"/>
-            <rect x="730" y="70" width="300" height="220" rx="14" fill="#D4DEC9"/>
-            <rect x="60" y="310" width="260" height="240" rx="14" fill="#DFD7CA"/>
-            <rect x="370" y="310" width="310" height="240" rx="14" fill="#E3DDD2"/>
-            <rect x="730" y="330" width="300" height="220" rx="14" fill="#DFD7CA"/>
-            <rect x="60" y="600" width="380" height="190" rx="14" fill="#DFD7CA"/>
-            <rect x="490" y="600" width="540" height="190" rx="14" fill="#DFD7CA"/>
+        <div class="bm">
+          <div class="bm__map is-near" id="bmMap" role="img" aria-label="Карта района: ЖК «Первый дом в Нижнем» и станция метро «Чкаловская»">
+            <div class="bm__layer" id="bmLayer">
+              <img class="bm__base" src="assets/img/map-district.svg" alt="" width="1600" height="1117" loading="lazy">
+              <svg class="bm__over" viewBox="0 0 1600 1117" preserveAspectRatio="none" aria-hidden="true">
+                <circle class="bm__zone" cx="784.4" cy="670.2" r="78"/>
+                <path class="bm__route-bg" d="M733.6 686.1 Q760 703 784.4 670.2"/>
+                <path class="bm__route" d="M733.6 686.1 Q760 703 784.4 670.2"/>
+              </svg>
 
-            <!-- Roads -->
-            <path d="M0 285 H1100" stroke="#F8F5F0" stroke-width="26"/>
-            <path d="M0 575 H1100" stroke="#F8F5F0" stroke-width="22"/>
-            <path d="M345 0 V860" stroke="#F8F5F0" stroke-width="24"/>
-            <path d="M705 0 V860" stroke="#F8F5F0" stroke-width="20"/>
+              <span class="bm__lbl bm__lbl--near" style="left:46.78%;top:48.5%;--r:-79.5deg">ул. Октябрьской Революции</span>
+              <span class="bm__lbl bm__lbl--near" style="left:55.15%;top:45.04%;--r:-79.7deg">Витебская ул.</span>
+              <span class="bm__lbl bm__lbl--near" style="left:60.6%;top:44.6%;--r:-74.6deg">ул. Анатолия Григорьева</span>
+              <span class="bm__lbl bm__lbl--near" style="left:44.4%;top:76%;--r:-79.6deg">ул. Октябрьской Революции</span>
+              <span class="bm__lbl bm__lbl--far" style="left:43.15%;top:86.47%;--r:72deg">ул. Октябрьской Революции</span>
+              <span class="bm__lbl bm__lbl--far" style="left:54.61%;top:15.34%;--r:-52.7deg">ул. Чкалова</span>
+              <span class="bm__lbl bm__lbl--far" style="left:57.17%;top:27.78%;--r:-80.3deg">Витебская ул.</span>
+              <span class="bm__lbl bm__lbl--far" style="left:67.96%;top:80.3%;--r:-79.7deg">ул. Июльских Дней</span>
+              <span class="bm__lbl bm__lbl--far" style="left:89.81%;top:29.44%;--r:-62.5deg">Интернациональная ул.</span>
+              <span class="bm__lbl bm__lbl--far" style="left:23.29%;top:43.04%;--r:-68.7deg">ул. Обухова</span>
 
-            <!-- Street labels -->
-            <text x="410" y="290" fill="#7D756D" font-family="Manrope, sans-serif" font-size="13" font-weight="600">ул. Октябрьской Революции</text>
-            <text x="752" y="232" fill="#5D6B53" font-family="Manrope, sans-serif" font-size="14" font-weight="600">Парк им. 1 Мая</text>
-            <text x="530" y="580" fill="#7D756D" font-family="Manrope, sans-serif" font-size="13" font-weight="600">ул. Чкалова</text>
-
-            <!-- Walking route -->
-            <path d="M485 415 L485 505 L595 505" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="route-flow" d="M485 415 L485 505 L595 505" fill="none" stroke="#9A4D32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- Residence pin -->
-            <g transform="translate(485, 415)">
-              <circle r="30" fill="rgba(154,77,50,0.16)"/>
-              <rect x="-18" y="-18" width="36" height="36" rx="10" fill="#121110"/>
-              <path d="M-7 8 V-2 L-1 8 H5 V-8 L-1 -4 V2 L-7 -5 Z" fill="#FFFFFF"/>
-              <rect x="26" y="-16" width="176" height="34" rx="8" fill="#121110"/>
-              <text x="38" y="6" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="13" font-weight="600">Первый дом в Нижнем</text>
-            </g>
-
-            <!-- Metro pin -->
-            <g transform="translate(595, 505)">
-              <circle r="18" fill="#9A4D32" stroke="#FFFFFF" stroke-width="3"/>
-              <text x="0" y="5" text-anchor="middle" fill="#FFFFFF" font-family="Jost, sans-serif" font-size="15" font-weight="700">М</text>
-              <rect x="26" y="-15" width="136" height="30" rx="8" fill="#FFFFFF"/>
-              <text x="38" y="4" fill="#121110" font-family="Manrope, sans-serif" font-size="13" font-weight="600">м. Чкаловская</text>
-            </g>
-          </svg>
-
-          <div class="district-card__bar">
-            <div class="district-card__legend">
-              <span class="legend-dot"><i style="background:#121110"></i>ЖК</span>
-              <span class="legend-dot"><i style="background:#9A4D32"></i>1 мин до метро</span>
+              <div class="bm__pin bm__pin--home" style="left:49.03%;top:60%">
+                <span class="bm__home"><img src="assets/img/n1-mark.svg" alt=""></span>
+                <span class="bm__tag bm__tag--dark">Первый дом в Нижнем<span class="bm__tag-extra"> · 1 мин до метро</span></span>
+              </div>
+              <div class="bm__pin bm__pin--metro" style="left:45.85%;top:61.42%">
+                <span class="bm__metro">М</span>
+                <span class="bm__tag bm__tag--light">м. Чкаловская<span class="bm__metro-extra"> · 1 мин</span></span>
+              </div>
+              <span class="bm__walk" style="left:47.6%;top:64.2%">1 мин пешком</span>
             </div>
-            <button type="button" class="map-toggle" id="mapToggle" aria-pressed="false">Показать район</button>
+
+            <button type="button" class="bm__toggle" id="bmToggle" aria-pressed="false">Показать район</button>
+            <p class="bm__copy">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">участники OpenStreetMap</a></p>
           </div>
+          <a class="bm__route-link" href="https://yandex.ru/maps/?rtext=~56.3100%2C43.9382&amp;rtt=pd" target="_blank" rel="noopener">Построить маршрут в Яндекс Картах →</a>
+        </div>
         </div>
       </div>
     </section>
@@ -1552,7 +1619,7 @@
 
       <div class="foot__legal">
         <p>ЖК «Первый дом в Нижнем». Застройщик ООО СЗ «УДС-Девелопмент», ИНН 1841036511. Проектная декларация на сайте наш.дом.рф. Агент по продажам ООО «УДС-Проект». Первый объект, строящийся группой компаний УДС в г. Нижний Новгород.</p>
-        <p>Полная стоимость кредита (займа): 17,823% — 18,613%. Кредит предоставляет ПАО «Сбербанк» по программе «Семейная ипотека», ставка от 6% (лицензия Банка России № 1481). Изображения и планировки представлены для наглядного знакомства с проектом и не являются публичной офертой.</p>
+        <p>Изображения и планировки представлены для наглядного знакомства с проектом и не являются публичной офертой.</p>
       </div>
     </div>
   </footer>
@@ -1969,32 +2036,44 @@
       selectedLotBanner.classList.remove('is-active');
     };
 
-    // Smooth SVG viewBox toggle for location map
-    const mapEl = document.getElementById('districtmap');
-    const mapToggle = document.getElementById('mapToggle');
-    let animFrame = null;
-    const closeBox = [160, 180, 760, 520];
-    const wideBox = [20, 30, 1060, 790];
-
-    function animateViewBox(from, to, duration = 450) {
-      if (animFrame) cancelAnimationFrame(animFrame);
-      const start = performance.now();
-      function step(now) {
-        const t = Math.min(1, (now - start) / duration);
-        const ease = 1 - Math.pow(1 - t, 3);
-        const cur = from.map((v, i) => (v + (to[i] - v) * ease).toFixed(1));
-        mapEl.setAttribute('viewBox', cur.join(' '));
-        if (t < 1) animFrame = requestAnimationFrame(step);
+    // District map: zoom/center layer around the complex
+    (function () {
+      const map = document.getElementById('bmMap');
+      const layer = document.getElementById('bmLayer');
+      const btn = document.getElementById('bmToggle');
+      if (!map || !layer || !btn) return;
+      const IW = 1600, IH = 1117;
+      const focus = { x: 0.474, y: 0.607 };   // between the complex and the metro
+      let wide = false;
+      function layout() {
+        const cw = map.clientWidth, ch = map.clientHeight;
+        const cover = Math.max(cw / IW, ch / IH);
+        const zoom = wide ? 1 : (cw < 480 ? 3.2 : 1.85);
+        const lw = IW * cover, lh = IH * cover;           // base layer = cover size
+        layer.style.width = lw + 'px';
+        layer.style.height = lh + 'px';
+        const sw = lw * zoom, sh = lh * zoom;
+        let tx = cw / 2 - focus.x * sw;
+        let ty = ch / 2 - focus.y * sh;
+        tx = Math.min(0, Math.max(cw - sw, tx));
+        ty = Math.min(0, Math.max(ch - sh, ty));
+        layer.style.transform = `translate(${tx}px, ${ty}px) scale(${zoom})`;
+        layer.style.setProperty('--inv', (1 / zoom).toFixed(4));
+        map.classList.toggle('is-near', !wide);
+        map.scrollLeft = 0; map.scrollTop = 0;
       }
-      animFrame = requestAnimationFrame(step);
-    }
-
-    mapToggle.onclick = () => {
-      const isWide = mapToggle.getAttribute('aria-pressed') === 'true';
-      mapToggle.setAttribute('aria-pressed', String(!isWide));
-      mapToggle.textContent = isWide ? 'Показать район' : 'Ближе к дому';
-      animateViewBox(isWide ? wideBox : closeBox, isWide ? closeBox : wideBox);
-    };
+      btn.addEventListener('click', () => {
+        wide = !wide;
+        btn.setAttribute('aria-pressed', String(wide));
+        btn.textContent = wide ? 'Ближе к дому' : 'Показать район';
+        layout();
+      });
+      layer.style.transition = 'none';
+      layout();
+      requestAnimationFrame(() => { layer.style.transition = ''; });
+      let rt; window.addEventListener('resize', () => { layout(); clearTimeout(rt); rt = setTimeout(layout, 250); });
+      if ('ResizeObserver' in window) new ResizeObserver(layout).observe(map);
+    })();
 
     // Visit time pills
     let selectedTime = 'В ближайшие дни';
